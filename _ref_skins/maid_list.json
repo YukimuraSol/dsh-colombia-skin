@@ -1,0 +1,210 @@
+[
+  {
+    "name": "LICENSE",
+    "path": "maid-atelier/LICENSE",
+    "sha": "7cdbe0b482f604a06a0988dad8877ae8d9257f7d",
+    "size": 20850,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/LICENSE?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/LICENSE",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/7cdbe0b482f604a06a0988dad8877ae8d9257f7d",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/LICENSE?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/7cdbe0b482f604a06a0988dad8877ae8d9257f7d",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/LICENSE"
+    }
+  },
+  {
+    "name": "NOTICE",
+    "path": "maid-atelier/NOTICE",
+    "sha": "c127b9dc24642e7c6b808ad12ba29c1fbdbb4c81",
+    "size": 1325,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/NOTICE?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/NOTICE",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/c127b9dc24642e7c6b808ad12ba29c1fbdbb4c81",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/NOTICE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/NOTICE?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/c127b9dc24642e7c6b808ad12ba29c1fbdbb4c81",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/NOTICE"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "maid-atelier/README.md",
+    "sha": "2b107100b03de163c64efa5c90bf873cabc29e44",
+    "size": 2622,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/README.md?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/README.md",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/2b107100b03de163c64efa5c90bf873cabc29e44",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/README.md?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/2b107100b03de163c64efa5c90bf873cabc29e44",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/README.md"
+    }
+  },
+  {
+    "name": "assets",
+    "path": "maid-atelier/assets",
+    "sha": "23dc461414fdc93d00be8661c2ab2a378f08f3fb",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/assets?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/assets",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/23dc461414fdc93d00be8661c2ab2a378f08f3fb",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/assets?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/23dc461414fdc93d00be8661c2ab2a378f08f3fb",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/assets"
+    }
+  },
+  {
+    "name": "build",
+    "path": "maid-atelier/build",
+    "sha": "d8337f8a86ddb4e4f36de20fd119ea8b80ee5cb7",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/build?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/build",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/d8337f8a86ddb4e4f36de20fd119ea8b80ee5cb7",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/build?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/d8337f8a86ddb4e4f36de20fd119ea8b80ee5cb7",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/build"
+    }
+  },
+  {
+    "name": "cordis.patch.yml",
+    "path": "maid-atelier/cordis.patch.yml",
+    "sha": "aba9e222bb7be934eca82517c5b4ac0deca86f72",
+    "size": 412,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/cordis.patch.yml?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/cordis.patch.yml",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/aba9e222bb7be934eca82517c5b4ac0deca86f72",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/cordis.patch.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/cordis.patch.yml?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/aba9e222bb7be934eca82517c5b4ac0deca86f72",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/cordis.patch.yml"
+    }
+  },
+  {
+    "name": "lib",
+    "path": "maid-atelier/lib",
+    "sha": "d332c679f929e5ff377b922b5f3d417f897917eb",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/lib?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/lib",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/d332c679f929e5ff377b922b5f3d417f897917eb",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/lib?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/d332c679f929e5ff377b922b5f3d417f897917eb",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/lib"
+    }
+  },
+  {
+    "name": "package.json",
+    "path": "maid-atelier/package.json",
+    "sha": "9f9f15ccda0d46b0876f57f1c2be4014f79815f9",
+    "size": 1089,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/package.json?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/package.json",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/9f9f15ccda0d46b0876f57f1c2be4014f79815f9",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/package.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/package.json?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/9f9f15ccda0d46b0876f57f1c2be4014f79815f9",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/package.json"
+    }
+  },
+  {
+    "name": "preview",
+    "path": "maid-atelier/preview",
+    "sha": "c56a1564ced2be154e708558e3af33081ce7fb96",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/preview?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/preview",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/c56a1564ced2be154e708558e3af33081ce7fb96",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/preview?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/c56a1564ced2be154e708558e3af33081ce7fb96",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/preview"
+    }
+  },
+  {
+    "name": "skin.json",
+    "path": "maid-atelier/skin.json",
+    "sha": "3ab2be45dab05d7be51726daa4662d4b23b4a195",
+    "size": 889,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/skin.json?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/skin.json",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/3ab2be45dab05d7be51726daa4662d4b23b4a195",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/skin.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/skin.json?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/3ab2be45dab05d7be51726daa4662d4b23b4a195",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/skin.json"
+    }
+  },
+  {
+    "name": "src",
+    "path": "maid-atelier/src",
+    "sha": "afdb45b874b84ddac576235bb0e134394d46f39e",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/src?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/src",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/afdb45b874b84ddac576235bb0e134394d46f39e",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/src?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/afdb45b874b84ddac576235bb0e134394d46f39e",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/src"
+    }
+  },
+  {
+    "name": "tests",
+    "path": "maid-atelier/tests",
+    "sha": "9b0bef2f1916d250848f7cbdabd0c7669777b8db",
+    "size": 0,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/tests?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/tests",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/9b0bef2f1916d250848f7cbdabd0c7669777b8db",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/tests?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/trees/9b0bef2f1916d250848f7cbdabd0c7669777b8db",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier/tests"
+    }
+  },
+  {
+    "name": "tsdown.config.ts",
+    "path": "maid-atelier/tsdown.config.ts",
+    "sha": "008908cdda2d2b572ccfecbbb0059beb8172cd62",
+    "size": 187,
+    "url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/tsdown.config.ts?ref=main",
+    "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/tsdown.config.ts",
+    "git_url": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/008908cdda2d2b572ccfecbbb0059beb8172cd62",
+    "download_url": "https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/maid-atelier/tsdown.config.ts",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/contents/maid-atelier/tsdown.config.ts?ref=main",
+      "git": "https://api.github.com/repos/Small-tailqwq/dsh-deep-whale/git/blobs/008908cdda2d2b572ccfecbbb0059beb8172cd62",
+      "html": "https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/maid-atelier/tsdown.config.ts"
+    }
+  }
+]

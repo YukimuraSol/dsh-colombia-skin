@@ -1,0 +1,43 @@
+{
+  "official": {
+    "dest": "slot-official.jpg",
+    "src": "cand_09.png",
+    "bytes": 282620,
+    "size": [
+      1600,
+      900
+    ]
+  },
+  "cafe": {
+    "dest": "slot-cafe.jpg",
+    "src": "cand_04.jpg",
+    "bytes": 227993,
+    "size": [
+      1600,
+      900
+    ]
+  },
+  "coast": {
+    "dest": "slot-coast.jpg",
+    "src": "cand_12.png",
+    "bytes": 241206,
+    "size": [
+      1600,
+      900
+    ]
+  },
+  "notes": {
+    "official": "biligame wiki 抽卡立绘 full PNG → 16:9",
+    "cafe": "米游社高清竖版海报（含 GENSHIN IMPACT / miHoYo）→ 16:9 居中偏上裁切",
+    "coast": "同立绘偏冷色处理作霜月槽",
+    "discarded": [
+      "cand_03.png=千织非哥伦比娅",
+      "cand_01/07/08=图标或无关"
+    ],
+    "sources": [
+      "https://wiki.biligame.com/ys/文件:哥伦比娅抽卡立绘.png",
+      "https://www.miyoushe.com/ys/article/71358627"
+    ],
+    "copyright": "米哈游/HoYoverse 官方素材，仅本机个人皮肤用；勿再分发安装包"
+  }
+}

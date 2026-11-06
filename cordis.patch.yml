@@ -1,0 +1,4 @@
+# dsh-colombia-skin — insert one loader entry for the plugin package.
+- insert:
+  - id: colombia-skin
+    name: 'dsh-colombia-skin'
