@@ -22,6 +22,7 @@ const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 
 const argv = process.argv.slice(2);
 const argOf = (name, dflt) => { const i = argv.indexOf("--" + name); return i >= 0 ? argv[i + 1] : dflt; };
@@ -199,6 +200,26 @@ const clickCardJs = (label) => [
     if (!ok) failures.push(name);
     console.log((ok ? "PASS  " : "FAIL  ") + name + "  " + detail);
   };
+
+  // 0. body and node_modules must be ONE file, not two copies that drift
+  // (2026-11-13: this plugin shipped two real copies, so a fix landed in one of
+  // them and the page kept running the other). Through the junction both paths
+  // name the same file, so the sha must match AND the inodes must be equal.
+  {
+    const packRoot = argOf("pack", PACK_BY_PORT[PORT]);
+    const bodyClient = packRoot && path.join(packRoot, "profiles", "web", ".dsh-launcher-plugin-bodies", "dsh-colombia-skin", "lib", "client.js");
+    const nmClient = packRoot && path.join(packRoot, "profiles", "web", "node_modules", "dsh-colombia-skin", "lib", "client.js");
+    const readBuf = (file) => (file && fs.existsSync(file) ? fs.readFileSync(file) : null);
+    const shaOf = (buf) => (buf === null ? "missing" : createHash("sha256").update(buf).digest("hex").slice(0, 16));
+    const inoOf = (file) => { try { return fs.statSync(file).ino; } catch { return "missing"; } };
+    const nmDir = nmClient ? path.dirname(path.dirname(nmClient)) : null;
+    const linkType = nmDir && fs.existsSync(nmDir) ? (fs.lstatSync(nmDir).isSymbolicLink() ? "junction" : "copy") : "missing";
+    const bodyBuf = readBuf(bodyClient);
+    const nmBuf = readBuf(nmClient);
+    check("body_and_node_modules_same_client_js",
+      bodyBuf !== null && nmBuf !== null && shaOf(bodyBuf) === shaOf(nmBuf) && inoOf(bodyClient) === inoOf(nmClient),
+      "sha=" + shaOf(bodyBuf) + "/" + shaOf(nmBuf) + " ino=" + inoOf(bodyClient) + "/" + inoOf(nmClient) + " link=" + linkType);
+  }
   const state = async () => JSON.parse(await evalJs(STATE_JS));
   const waitApp = async () => {
     for (let i = 0; i < 120; i += 1) { await sleep(300); if (await evalJs("!!document.querySelector('[contenteditable]')")) break; }
