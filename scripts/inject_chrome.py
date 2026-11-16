@@ -220,6 +220,7 @@ body[data-dsh-columbina] [data-plugin-panel] [class*="_crumb"] {
 body[data-dsh-columbina] ._card_178vx_13,
 body[data-dsh-columbina] [style*="--dsh-hover-preview-fade"] {
   --dsw-hovercard-bg: var(--columbina-menu) !important;
+  --dsw-alias-hovercard-bg: var(--columbina-menu) !important;
   border: 1px solid var(--columbina-line) !important;
   backdrop-filter: blur(12px) saturate(1.05);
   -webkit-backdrop-filter: blur(12px) saturate(1.05);
