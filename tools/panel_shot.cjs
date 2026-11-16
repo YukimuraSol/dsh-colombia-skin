@@ -17,21 +17,21 @@ const PREFIX = process.env.SHOT_PREFIX || "panel";
 const ALPHAS = (process.env.TRY_MENU_ALPHA || "").split(",").map((s) => s.trim()).filter(Boolean);
 // TRY_CARD_HEIGHT=28,30 -> same frame, only the 展开更多 card height overridden (user picks one)
 const HEIGHTS = (process.env.TRY_CARD_HEIGHT || "").split(",").map((s) => s.trim()).filter(Boolean);
-const SET_H_JS = (h) => "(function () { var s = document.getElementById('dcs-h-trial'); if (!s) { s = document.createElement('style'); s.id = 'dcs-h-trial'; document.head.appendChild(s); }" +
-  " s.textContent = '.dcs-expand-more{height:" + h + "px !important;min-height:" + h + "px !important;}';" +
-  " var c = document.querySelector('[data-dcs-expand-more]'); return c ? String(Math.round(c.getBoundingClientRect().height)) : 'no-card'; })()";
-const CLEAR_H_JS = "(function () { var s = document.getElementById('dcs-h-trial'); if (s) s.remove(); var c = document.querySelector('[data-dcs-expand-more]'); return c ? String(Math.round(c.getBoundingClientRect().height)) : 'no-card'; })()";
+const SET_H_JS = (h) => "(function () { var s = document.getElementById('probe-h-trial'); if (!s) { s = document.createElement('style'); s.id = 'probe-h-trial'; document.head.appendChild(s); }" +
+  " s.textContent = '.dcm-expand-more{height:" + h + "px !important;min-height:" + h + "px !important;}';" +
+  " var c = document.querySelector('[data-dcm-expand-more]'); return c ? String(Math.round(c.getBoundingClientRect().height)) : 'no-card'; })()";
+const CLEAR_H_JS = "(function () { var s = document.getElementById('probe-h-trial'); if (s) s.remove(); var c = document.querySelector('[data-dcm-expand-more]'); return c ? String(Math.round(c.getBoundingClientRect().height)) : 'no-card'; })()";
 const BROWSERS = ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"].filter((p) => fs.existsSync(p));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const OPEN_JS = "(function () { if ([].slice.call(document.querySelectorAll('[role=tree]')).filter(function (n) { return n.querySelector('[role=treeitem][aria-level]'); }).length) return 'already-open'; var b = [].slice.call(document.querySelectorAll('button[aria-label]')).filter(function (n) { return (n.getAttribute('aria-label') || '').indexOf('个子智能体') >= 0; })[0]; if (!b) return 'no-trigger'; b.click(); return 'clicked'; })()";
-const RECT_JS = "(function () { var m = document.querySelector('[class*=ZKlsPq_menu]'); if (!m) return JSON.stringify({ ok: false }); var r = m.getBoundingClientRect(); return JSON.stringify({ ok: true, x: r.x, y: r.y, w: r.width, h: r.height, card: !!document.querySelector('[data-dcs-expand-more]'), text: (document.querySelector('.dcs-expand-more-text') || {}).textContent || null }); })()";
+const RECT_JS = "(function () { var m = document.querySelector('[class*=ZKlsPq_menu]'); if (!m) return JSON.stringify({ ok: false }); var r = m.getBoundingClientRect(); return JSON.stringify({ ok: true, x: r.x, y: r.y, w: r.width, h: r.height, card: !!document.querySelector('[data-dcm-expand-more]'), text: (document.querySelector('.dcm-expand-more-text') || {}).textContent || null }); })()";
 const SYNTH_JS = "(function (v) { var root = [].slice.call(document.querySelectorAll('[role=tree]')).filter(function (n) { return n.querySelector('[role=treeitem][aria-level]'); }).pop(); if (!root) return 'no-root'; var rows = [].slice.call(root.querySelectorAll('[role=treeitem][aria-level]')); var min = Math.min.apply(null, rows.map(function (r) { return parseInt(r.getAttribute('aria-level'), 10); })); var row = rows.filter(function (r) { return parseInt(r.getAttribute('aria-level'), 10) === min; })[0]; var dot = row.querySelector('[data-state]'); var old = dot.getAttribute('data-state'); dot.setAttribute('data-state', v); return old; })";
 const SET_ALPHA_JS = (a) => "(function () { document.body.style.setProperty('--columbina-menu', 'rgba(14,22,42," + a + ")', 'important'); return getComputedStyle(document.body).getPropertyValue('--dsw-specific-menu').trim(); })()";
 const CLEAR_ALPHA_JS = "(function () { document.body.style.removeProperty('--columbina-menu'); return getComputedStyle(document.body).getPropertyValue('--dsw-specific-menu').trim(); })()";
-const CARD_CENTER_JS = "(function () { var c = document.querySelector('[data-dcs-expand-more]'); if (!c) return null; var r = c.getBoundingClientRect(); return JSON.stringify({ x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }); })()";
+const CARD_CENTER_JS = "(function () { var c = document.querySelector('[data-dcm-expand-more]'); if (!c) return null; var r = c.getBoundingClientRect(); return JSON.stringify({ x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }); })()";
 
 async function main() {
   let token = "", port = PORT;
@@ -137,7 +137,7 @@ async function main() {
       await mouse("mouseMoved", c.x, c.y);
       await sleep(450);
       await shot(PREFIX + "-collapsed-hover", around(rect, 24));
-      await evalJs("(function () { var el = document.querySelector('[data-dcs-expand-more]'); if (el) el.click(); })()");
+      await evalJs("(function () { var el = document.querySelector('[data-dcm-expand-more]'); if (el) el.click(); })()");
       await sleep(600);
       const rect2 = JSON.parse(await evalJs(RECT_JS));
       if (rect2.card && rect2.text === "收起") {

@@ -40,10 +40,10 @@ const STATE_JS = "(function () {" + HELPERS +
   "   kids: kids, sub: (function () { var ca = r.querySelector('[class*=clickarea]'); if (!ca) return []; return [].slice.call(ca.children).slice(0, 3).map(function (c) { var q = rectOf(c); return clsOf(c).replace(/ZKlsPq_/g, '') + '=' + q.l + '..' + q.r; }); })() };" +
   " }) }); })()";
 
-const SET_CSS_JS = (css) => "(function () { var s = document.getElementById('dcs-trial'); if (!s) { s = document.createElement('style'); s.id = 'dcs-trial'; document.head.appendChild(s); } s.textContent = " + JSON.stringify(css) + "; return 'ok'; })()";
-const CLEAR_CSS_JS = "(function () { var s = document.getElementById('dcs-trial'); if (s) s.remove(); return 'cleared'; })()";
+const SET_CSS_JS = (css) => "(function () { var s = document.getElementById('probe-trial'); if (!s) { s = document.createElement('style'); s.id = 'probe-trial'; document.head.appendChild(s); } s.textContent = " + JSON.stringify(css) + "; return 'ok'; })()";
+const CLEAR_CSS_JS = "(function () { var s = document.getElementById('probe-trial'); if (s) s.remove(); return 'cleared'; })()";
 const CLICK_JS = "(function () { var b = document.querySelector('button[class*=ZKlsPq_disclosure]'); if (!b) return 'no-button'; b.click(); return 'clicked:' + (b.getAttribute('aria-label') || 'x'); })()";
-const EXPAND_ALL_JS = "(function () { var c = document.querySelector('[data-dcs-expand-more]'); if (!c) return 'no-card'; if ((c.innerText || '').indexOf('展开') >= 0) { c.click(); return 'expanded'; } return 'already'; })()";
+const EXPAND_ALL_JS = "(function () { var c = document.querySelector('[data-dcm-expand-more]'); if (!c) return 'no-card'; if ((c.innerText || '').indexOf('展开') >= 0) { c.click(); return 'expanded'; } return 'already'; })()";
 
 async function main() {
   let token = "", port = PORT;

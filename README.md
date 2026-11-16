@@ -38,7 +38,8 @@ node tools/check_console_clean.cjs 3088     # 皮肤加载后浏览器控制台�
 node tools/hover_flicker_probe.cjs 3089     # 悬停 composer 按钮时 tooltip 不被拽进文档流
 node tools/chip_state_probe.cjs 3091        # 真 chip 的「aria 措辞 → 可见文案」契约（须配 DSH_ATTACH）
                                             # DSH 改了 aria 措辞就报红，不让皮肤静默退化
-node tools/panel_state_probe.cjs 9093      # 子代理面板：在跑时只剩在跑行 + 「展开更多」矮卡片
+node tools/panel_state_probe.cjs 9093      # 子代理面板：折叠行 + 「展开更多」卡片（卡片归 dsh-cursor-modes，
+                                            # 探针只验名字与几何对齐）
                                             # 点开=全部行+「收起」、无在跑=原样无卡片（须配 DSH_ATTACH）
                                             # 另含：行/卡片左边缘 = 面板内容盒 + 8 连点自激风暴
 node tools/panel_stress_probe.cjs 9101     # 卡死回归：有在跑 20 次真鼠标点卡片 + 无在跑 20 次开关面板
@@ -216,24 +217,41 @@ attributeFilter: ["aria-label"]`）——0.1.7 的「正在运行」只写在这
   > `README.md.bak-plancard-20260928` 与 `scripts/check-selectors.mjs.bak-selectors-20260928`
   > 是**事后重建版**（改动前字节没落盘），文件头各自注明，别当原件用。
 
-## 子代理下拉面板：在跑时折叠闲置 + 「展开更多」矮卡片
+## 子代理下拉面板：「展开更多」矮卡片的归属与判据
 
-会话头 chip 点开的那张子代理面板由 DSH 的 `dsh-client-ui-subagent` 渲染，皮肤同样只在 DOM 层改写
-（`scripts/inject_chrome.py` 的 `mountSubagentCompact`）：
+会话头 chip 点开的那张子代理面板由 DSH 的 `dsh-client-ui-subagent` 渲染。**折叠交互和卡片本体属于
+`dsh-cursor-modes`**，皮肤只管这张卡片长什么样。
 
-- **有 ≥1 个在跑**：只显示在跑那几行，闲置/已完成的行收起；在最后一个在跑行的**正下方**贴一张皮肤自己的
-  矮卡片（`button.dcs-expand-more`，高 30px、内容居中、向下箭头 + 「展开更多」，宽度铺满面板内容盒）。
-- **点它** ⇒ 其余行全部显示，卡片翻成「收起」+ 向上箭头（真鼠标点击验过，不只是 `.click()`）。
-- **没有在跑** / **在跑的就是全部** ⇒ 什么都不加，面板保持 DSH 原样。
-- **每次重新打开面板都从折叠态开始**：展开标志只在内存里，而且只要 `[role="tree"]` 那个节点被换掉
-  （React 重挂）或消失（面板关闭）就丢掉。
+分工（现状）：
 
-判据全走 DSH 自己的 DOM 契约，不用哈希类名：面板 = 含 `[role="treeitem"][aria-level]` 的
-`[role="tree"]`（侧栏也是 `role=tree`，但没有 `aria-level`，所以排除掉）；行 = `[role="treeitem"][aria-level]`；
-顶层行 = `aria-level` 最小的那一层；**在跑 = 行内存在 `[data-state="ongoing"]`**（`StateDot`）。
-隐藏走皮肤属性：`[data-dcs-collapsed]{display:none !important}`。
+| 谁 | 做什么 | 落在哪 |
+| --- | --- | --- |
+| `dsh-cursor-modes` | 收行（`[data-dcm-collapsed]`）、出卡（`button.dcm-expand-more`）、写卡上的字与箭头、给 `window.__dcmPanelStats()` 出统计、用 `<style data-dcm-panel-css>` 放自己的中性基线样式 | 插件仓库 |
+| 皮肤 | 只给一条外观规则 `body .dcm-expand-more` | `lib/client.js` 的 `COLUMBINA_CHROME_CSS` |
 
-**行左边缘收齐**（2026-09-25）：行原本在面板内容盒左侧留 20px 空白（顶层 `.ZKlsPq_node` 的
+皮肤侧那一条规则（判据全在这条规则的形状上）：
+
+- 带 `body` 前缀 —— 压过插件自己的中性基线，两张表谁先落地都赢。
+- 几何：`flex:0 0 auto`、宽 100%、高 30px（`min-height` 同值）、圆角 7px、`padding:0 7px 0 9px`、
+  `margin:2px 0`；内容 `display:flex` 居中、`gap:6px`、`font-size:12px`。
+- 颜色只走令牌：底 `color-mix(in srgb, var(--columbina-select-hover, rgba(158,197,255,.14)) 45%, transparent)`，
+  文字 `color:inherit`，箭头 `currentColor`；不新增硬编码色。
+- 卡上的文字（「展开更多」/「收起」）与箭头方向由插件写，皮肤不碰 `.dcm-expand-more-text` 的内容。
+- 自检：`rg -n 'dcm-' lib/client.js` 只该命中这一条 CSS 规则，皮肤侧不该再有折叠相关的 JS。
+
+探针按这套名字验，不用哈希类名：
+
+- 面板 = 含 `[role="treeitem"][aria-level]` 的 `[role="tree"]`（侧栏也是 `role=tree`，但没有
+  `aria-level`，所以排除掉）；顶层行 = `aria-level` 最小的那一层。
+- 折叠行 = `[data-dcm-collapsed]`；卡片 = `[data-dcm-expand-more]`；文字 span = `.dcm-expand-more-text`；
+  卡片样式表 = `style[data-dcm-panel-css]`；统计对象 = `window.__dcmPanelStats()`。
+- 上面这些名字全由插件写，皮肤只读不改。名字对不上，探针报红：
+  `tools/panel_state_probe.cjs`、`tools/panel_stress_probe.cjs`、`tools/panel_shot.cjs`、
+  `tools/panel_glass_probe.cjs`、`tools/row_left_trial.cjs`。
+- 折叠的观察器（`document.body` 只看 `childList`、面板根只看 `data-state`、重入守卫 + rAF 合并 + 熔断）
+  也在插件侧，本仓库不重复实现。
+
+**行左边缘收齐**（皮肤侧几何，仍然有效）：行原本在面板内容盒左侧留 20px 空白（顶层 `.ZKlsPq_node` 的
 `margin-left:-2px` + 行 `padding-left:9px` + 叶子行的空占位 `.ZKlsPq_disclosureSpace` 14px + 行 flex
 `gap:6px` − 点击区自身 `margin-left:-7px` = 20px），于是悬停底色与状态点从 457 起、卡片却从 437 起。
 皮肤侧把顶层 `.ZKlsPq_menuBody > .ZKlsPq_node` 的负 margin 归零、行 `padding-left`/`gap` 归零、叶子行的
@@ -242,25 +260,13 @@ attributeFilter: ["aria-label"]`）——0.1.7 的「正在运行」只写在这
 （在 `.ZKlsPq_children{margin-left:18px;padding-left:4px}` 上），所以 `aria-level≥2` 仍然逐级缩进。
 实测：行盒 / 悬停底色 / 卡片三者左边缘都是面板内容盒的 437，右边缘都是 767。
 
-**观察器（2026-09-25 重做——之前那版把页面点死过）**：拆成两个窄观察器 —— `document.body` 只看
-`childList`（面板开关、行增删），且每条记录先过「与下拉面板是否相关」过滤；面板根上只观察
-`data-state` 这一个属性（`attributeFilter` 天然把皮肤自己写的 `data-dcs-collapsed` 排除，写出去的
-属性不可能再回来）。外加三重保护：`SUBAGENT_SYNCING` 重入守卫、`requestAnimationFrame` 把同帧的多次请求
-合并成一趟、熔断（1 秒内 >30 趟，或连续 300 趟无变化 ⇒ 断开两个观察器 + `console.warn`）。所有写入依旧
-「有变化才写」，而且一趟算出的状态签名没变就**完全不碰 DOM**（不写就不会再触发自己）。回归：
-`tools/panel_state_probe.cjs` 带 8 连点风暴用例，`tools/panel_stress_probe.cjs` 做有在跑时 20 次真鼠标
-点卡片 + 无在跑时 20 次开关面板，每次 CDP 往返都必须 < 300ms。
-
-卡片样式放在皮肤自己的
-`<style data-dcs-panel-css>` 而不是 `ensureChromeCss()`：后者在浅色方案下会被整个摘掉，而这张卡片是
-功能性 UI（颜色只用 `color: inherit` 与 `var(--dsw-interactive-hover, …)`，不新增硬编码色）。
-
-> `ponytail:` 这套规则依赖 DSH 的 DOM 契约（`[role=tree]` / `[role=treeitem][aria-level]` /
-> `data-state="ongoing"`）。DSH 一改契约，卡片就**静默不再出现**、面板回到原样（不报错、不乱改）；
-> 报警器是 `tools/panel_state_probe.cjs`（真机开面板比对三种状态，契约缺失直接红）。另一个已知天花板：
-> 只按**顶层行**判定——某个空闲行的下级子代理在跑时，面板不动。
+> `ponytail:` 皮肤这条外观规则依赖插件的类名与属性名（`dcm-expand-more` / `data-dcm-expand-more`）。
+> 插件改名，皮肤就**静默失去外观**（卡片退回插件的中性基线，不报错）；报警器是
+> `tools/panel_stress_probe.cjs`（有在跑却找不到卡片 ⇒ `A: no card on the running panel`）与
+> `tools/panel_state_probe.cjs`（卡片几何 / 左边缘对齐断言）。`tools/panel_glass_probe.cjs` 只打印
+> 卡片外观读数，不判红。
 >
-> `ponytail:` **行左边缘那组覆盖同样吃 DSH 的行盒子几何**（`.ZKlsPq_row` 的 `padding-left`/`gap`、
+> `ponytail:` **行左边缘那组覆盖吃 DSH 的行盒子几何**（`.ZKlsPq_row` 的 `padding-left`/`gap`、
 > `.ZKlsPq_disclosureSpace` 的宽度、`.ZKlsPq_clickarea` 的负 margin 与 `padding-left`）。DSH 改行内边距或
 > 披露位结构，行与卡片就会重新错开——由 `panel_state_probe` 的 `synth_row_fill_left` /
 > `synth_card_left_edge` / `synth_row_card_aligned` 三条断言报红，别靠肉眼。

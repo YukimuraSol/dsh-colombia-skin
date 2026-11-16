@@ -50,7 +50,7 @@ const GLASS_JS = "(function () {" + HELPERS +
   "  jobsTrigger: describe(document.querySelector('[class*=QsffPG_trigger]')) }); })()";
 
 const CARD_JS = "(function () {" + HELPERS +
-  " var card = document.querySelector('[data-dcs-expand-more]'); if (!card) return JSON.stringify({ card: false });" +
+  " var card = document.querySelector('[data-dcm-expand-more]'); if (!card) return JSON.stringify({ card: false });" +
   " var c = getComputedStyle(card), host = card.parentElement, hc = getComputedStyle(host);" +
   " var root = [].slice.call(document.querySelectorAll('[role=tree]')).filter(function (n) { return n.querySelector('[role=treeitem][aria-level]'); }).pop();" +
   " var rows = [].slice.call(root.querySelectorAll('[role=treeitem][aria-level]')); var min = Math.min.apply(null, rows.map(function (r) { return parseInt(r.getAttribute('aria-level'), 10); }));" +

@@ -24,12 +24,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const OPEN_JS = "(function () { if ([].slice.call(document.querySelectorAll('[role=tree]')).filter(function (n) { return n.querySelector('[role=treeitem][aria-level]'); }).length) return 'already-open'; var b = [].slice.call(document.querySelectorAll('button[aria-label]')).filter(function (n) { return (n.getAttribute('aria-label') || '').indexOf('个子智能体') >= 0; })[0]; if (!b) return 'no-trigger'; b.click(); return 'clicked'; })()";
 const RUNNING_JS = "(function () { return document.querySelectorAll('[role=treeitem][aria-level] [data-state=ongoing]').length; })()";
-const CARD_JS = "(function () { var c = document.querySelector('[data-dcs-expand-more]'); if (!c) return null; var r = c.getBoundingClientRect(); if (!r.width) return null; return JSON.stringify({ x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), text: (c.innerText || '').trim() }); })()";
-const STATS_JS = "(function () { return window.__dcsPanelStats ? JSON.stringify(window.__dcsPanelStats()) : 'none'; })()";
+const CARD_JS = "(function () { var c = document.querySelector('[data-dcm-expand-more]'); if (!c) return null; var r = c.getBoundingClientRect(); if (!r.width) return null; return JSON.stringify({ x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), text: (c.innerText || '').trim() }); })()";
+const STATS_JS = "(function () { return window.__dcmPanelStats ? JSON.stringify(window.__dcmPanelStats()) : 'none'; })()";
 const SYNTH_JS = "(function (v) { var root = [].slice.call(document.querySelectorAll('[role=tree]')).filter(function (n) { return n.querySelector('[role=treeitem][aria-level]'); }).pop(); if (!root) return 'no-root'; var rows = [].slice.call(root.querySelectorAll('[role=treeitem][aria-level]')); var min = Math.min.apply(null, rows.map(function (r) { return parseInt(r.getAttribute('aria-level'), 10); })); var row = rows.filter(function (r) { return parseInt(r.getAttribute('aria-level'), 10) === min; })[0]; var dot = row.querySelector('[data-state]'); var old = dot.getAttribute('data-state'); dot.setAttribute('data-state', v); return old; })";
 const TOGGLE_JS = "(function () { var b = [].slice.call(document.querySelectorAll('button[aria-label]')).filter(function (n) { return (n.getAttribute('aria-label') || '').indexOf('个子智能体') >= 0; })[0]; if (!b) return 'no-trigger'; b.click(); return 'clicked'; })()";
 const TRIGGER_JS = "(function () { var b = [].slice.call(document.querySelectorAll('button[aria-label]')).filter(function (n) { return (n.getAttribute('aria-label') || '').indexOf('个子智能体') >= 0; })[0]; if (!b) return null; var r = b.getBoundingClientRect(); if (!r.width) return null; return JSON.stringify({ x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }); })()";
-const STATE_JS = "(function () { return JSON.stringify({ open: !!document.querySelector('[class*=ZKlsPq_menu]'), rows: document.querySelectorAll('[role=treeitem][aria-level]').length, card: !!document.querySelector('[data-dcs-expand-more]') }); })()";
+const STATE_JS = "(function () { return JSON.stringify({ open: !!document.querySelector('[class*=ZKlsPq_menu]'), rows: document.querySelectorAll('[role=treeitem][aria-level]').length, card: !!document.querySelector('[data-dcm-expand-more]') }); })()";
 
 async function main() {
   let token = "", port = PORT;
@@ -113,7 +113,7 @@ async function main() {
       await clickAt(c.x, c.y);
       const clickMs = Date.now() - t0;
       const p0 = Date.now();
-      const text = await evalJs("(function () { var c = document.querySelector('[data-dcs-expand-more]'); return c ? (c.innerText || '').trim() : null; })()");
+      const text = await evalJs("(function () { var c = document.querySelector('[data-dcm-expand-more]'); return c ? (c.innerText || '').trim() : null; })()");
       const probeMs = Date.now() - p0;
       const s = await stats();
       rowsOut.push({ phase: "A", i: i, clickMs: clickMs, probeMs: probeMs, text: text, syncs: s ? s.syncs : null, writes: s ? s.writes : null });
