@@ -26,7 +26,7 @@ body[data-dsh-columbina] {
      never bg-layer-3 itself (that would flatten every card).
      Values below are measured on 0.1.7: the popover paints its fill + blur on the
      SURFACE's ::before (the element itself stays transparent, and DSH already supplies
-     the blur — blur(40px) saturate(1.5) on .ZKlsPq_menu::before), so the alpha here is
+     the blur — blur(40px) saturate(1.5) on .l8Yn8G_menu::before), so the alpha here is
      the only thing that decides whether the art shows through. 0.86 read as a solid
      slab next to the skin's other glass (composer 0.24, sidebar 0.30, bubble glass
      0.78); 0.62 keeps popover text legible while the wallpaper stays visible. */
@@ -81,6 +81,8 @@ body[data-dsh-columbina] {
   --dsw-alias-interactive-bg-hover: var(--columbina-select-hover) !important;
   --dsw-specific-sidebar-nav-item-active: var(--columbina-select) !important;
   --dsw-specific-sidebar-nav-item-hover: var(--columbina-select-hover) !important;
+  /* 编辑区头部两个控件的背衬不在这里给令牌：V0 的 --columbina-surface（0.94）已被
+     实测否掉，改成无底 + 细边 + 浅字，见下方那条规则。 */
 }
 /* --columbina-card 的三套色相版（≈0.149）：Chromium 111+ / 现代 CEF 走这条，老引擎跳过
    @supports 里的声明，留在上面那条固定 rgba 上 —— 观感一样是半透明深色玻璃。
@@ -121,6 +123,34 @@ body[data-dsh-columbina="columbina-frost"] {
   --dsw-alias-markdown-code-block-banner: rgba(7, 20, 28, 0.08) !important;
   --dsw-alias-markdown-inline-code: rgba(7, 20, 28, 0.20) !important;
 }
+/* 编辑区头部的两个控件（文件路径输入框 / 预览-编辑切换）。
+   同一处、同一条判据（字压在壁纸亮部上，逐字形采样）的三次取向实测：
+   · V0（2026-11-21 上午）背衬 0.94 近不透明，文字仍是组件原生深色 → 深底 + 深字读不出来，
+     用户侧读成「一整条实心带把控件遮住」，否决。
+   · V3 全透明 + 浅色字 → 带子确实没了，但字压在壁纸亮部（背后均值 RGB 122,146,165）
+     上逐字形只有 2.34:1（1359）/ 2.36:1（1700），远低于 AA 的 4.5:1，也否决。
+   · 定稿 0.42 中等强度暗底 + 浅色字：暗底只压掉一半壁纸（画仍透得出来），
+     字与合成后的底约 5~7:1；0.94 那种「整块板」的观感不再出现。
+   选择器只认组件自己命名的稳定子串，不写 nArs4W_ 这种随构建轮换的 hash 前缀；
+   [data-dockkit-pane] 是右侧面板根节点的布尔属性（attach 实测全库一处），
+   不会外溢到别的面板。 */
+body[data-dsh-columbina] [data-dockkit-pane] [class*="editorPathInput"],
+body[data-dsh-columbina] [data-dockkit-pane] [class*="editorModeToggle"] {
+  background: rgba(11, 16, 32, 0.42) !important;
+  border-color: rgba(186, 214, 255, 0.28) !important;
+  border-radius: 6px !important;
+}
+/* 文字落到浅色：输入框取 DSH 的主体文字令牌，切换按钮取皮肤自己的次级文字，
+   选中态再抬一档，保证压在壁纸亮部也读得出。 */
+body[data-dsh-columbina] [data-dockkit-pane] [class*="editorPathInput"] {
+  color: var(--dsw-alias-label-primary, #eef4ff) !important;
+}
+body[data-dsh-columbina] [data-dockkit-pane] [class*="editorModeButton"] {
+  color: var(--columbina-label-secondary, #bccce4) !important;
+}
+body[data-dsh-columbina] [data-dockkit-pane] [class*="editorModeActive"] {
+  color: var(--dsw-alias-label-primary, #eef4ff) !important;
+}
 /* The palette, model picker and settings list mark sections with position:sticky
    headers painted in the menu color; translucent would let the scrolling rows show
    through, so those keep the near-opaque variant of the same tint. */
@@ -128,11 +158,10 @@ body[data-dsh-columbina] [class*="_groupTitle"] {
   background-color: var(--columbina-menu-solid) !important;
 }
 /* The blanket rule above also catches the settings plugin-inventory group headers
-   (dsh-client-ui-settings-plugin-inventory .qSYn7G_groupTitleRow / _groupTitle, i.e.
+   (dsh-client-ui-settings-plugin-inventory  / _groupTitle, i.e.
    会话插件 / 全局插件). Nothing scrolls under those inside the settings panel, so the
    near-opaque occlusion variant only paints a solid slab on the panel frost. */
-body[data-dsh-columbina] .qSYn7G_groupTitleRow,
-body[data-dsh-columbina] .qSYn7G_groupTitle {
+body[data-dsh-columbina] [data-plugin-panel] [class*="_groupTitle"] {
   background-color: transparent !important;
 }
 /* 插件管理页 (dsh-client-ui-plugin-manager) —— 用户报的两个问题：
@@ -144,7 +173,7 @@ body[data-dsh-columbina] .qSYn7G_groupTitle {
    B. 整个插件页从未被皮肤覆盖：attach 实测 [data-plugin-panel] 的
       background = rgba(0,0,0,0) / backdrop-filter = none，面板直接压在壁纸上，字看不清。
    锚点用 data-plugin-panel（组件自己设的布尔属性），**不用 X_2TxG 这种会随构建轮换的 hash**
-   —— 这正是上面那条 qSYn7G 补救的缺陷：它只救了设置页。
+   —— 这正是上面那条补救的缺陷：它只救了设置页。
    注意：data-plugin-panel 全库只有一处（ui-plugin-manager 的 PluginManagerPage），
    所以这条规则不会外溢到别的面板。
    填色改用 frame 自己的令牌 --dsw-alias-bg-base（2026-10-15 改；此前取 --columbina-glass 0.78）。
@@ -184,7 +213,7 @@ body[data-dsh-columbina] [data-plugin-panel] [data-plugin-item]:hover {
    它按 DSH 自带 PluginCard 的规格画 --dsw-alias-bg-layer-3，暗色下 = --dsw-static-neutral-bluish-850
    (#353638)。attach 实测：整个 [data-plugin-panel] 子树里**只有这一个**元素画了非透明底色
    （bg = rgb(53,54,56)、backdrop = none），压在磨砂面板上就是一块实心灰板。
-   皮肤文档明说不改 layer-3 本身（会把画布玻璃压平），所以按上面 _2vuxea_group 的同一做法
+   皮肤文档明说不改 layer-3 本身（会把画布玻璃压平），所以按上面 _y_rQq_group 的同一做法
    在这张卡上换成薄一档的 --columbina-card + blur(16px) saturate(1.15)（它背后是 0.78 的面板玻璃）。
    dshba- 是插件手写的稳定前缀（不是构建 hash），.dshba-head 自己透明、不动。 */
 body[data-dsh-columbina] [data-plugin-panel] [class*="dshba-card"] {
@@ -210,14 +239,13 @@ body[data-dsh-columbina] [data-plugin-panel] [class*="_crumb"] {
   color: var(--dsw-alias-label-primary) !important;
 }
 /* Session-list hover preview — DSH's HoverCard primitive (dsh-client-ui-primitives
-   HoverCard.module.css), hashed into the web frontend bundle as ._card_178vx_13. Its CSS
+   HoverCard.module.css), hashed into the web frontend bundle as .HoverCard. Its CSS
    hardcodes --dsw-hovercard-bg: #2C2C2E ON THE CARD ("figma value, light/dark identical,
    so a component-level variable, not a theme token"), and an element's own declaration
    beats anything inherited from body — exactly why the --dsw-specific-menu family never
    reached it. Override the variable on the card itself; the inline
    --dsh-hover-preview-fade hook is the build-independent way to hit the same node when
    the hash rotates (it is set by the component, not the build). */
-body[data-dsh-columbina] ._card_178vx_13,
 body[data-dsh-columbina] [style*="--dsh-hover-preview-fade"] {
   --dsw-hovercard-bg: var(--columbina-menu) !important;
   --dsw-alias-hovercard-bg: var(--columbina-menu) !important;
@@ -229,7 +257,7 @@ body[data-dsh-columbina] [style*="--dsh-hover-preview-fade"] {
    (--dsw-static-neutral-bluish-400, a light grey). Line it with the skin.
    Outline buttons (打开配置文件 …) carry the native white-16% border: same family. */
 body[data-dsh-columbina] ._8HJdBW_selected,
-body[data-dsh-columbina] ._outline_cfgyt_56 {
+body[data-dsh-columbina] .D8qCfW_outline {
   border-color: var(--columbina-line) !important;
 }
 /* Only real message bubbles — NEVER whole stream roots (that clips content).
@@ -251,7 +279,6 @@ body[data-dsh-columbina] [class*="bubble"]:not([role="tooltip"]) {
   -webkit-backdrop-filter: blur(8px);
 }
 /* User bubble only. Darkness is the [class*="bubble"] glass (0.78); don't fade that rule. */
-body[data-dsh-columbina] .Sixlwa_bubble,
 body[data-dsh-columbina] [class*="userRow"] [class*="bubble"] {
   border-color: var(--columbina-pink) !important;
   background: rgba(14, 22, 42, 0.32) !important;
@@ -278,46 +305,45 @@ body[data-dsh-columbina] [class*="uV2eYG_card"] {
 }
 /* Subagent-dropdown rows: remove the 20px blank that sat left of every row.
    ponytail: this hardcodes DSH's row box geometry (dsh-client-ui-subagent CSS module
-   .ZKlsPq_row / .ZKlsPq_clickarea / .ZKlsPq_disclosure*). It reads the boxes live and the
+   .l8Yn8G_row / .l8Yn8G_clickarea / .l8Yn8G_disclosure*). It reads the boxes live and the
    panel_state_probe row_left checks turn red if DSH re-words them; the nesting indent is
-   NOT touched (it lives on .ZKlsPq_children{margin-left:18px;padding-left:4px}), so
+   NOT touched (it lives on .l8Yn8G_children{margin-left:18px;padding-left:4px}), so
    aria-level>=2 still steps in.
    Measured on 0.1.7: the row's left offset was node margin-left -2px (DSH indents only
-   the TOP level: .ZKlsPq_menu > * / .ZKlsPq_menuBody > .ZKlsPq_node) + row padding-left 9px +
-   the 14px disclosure slot (empty .ZKlsPq_disclosureSpace on a leaf row) + the 6px flex
+   the TOP level: .l8Yn8G_menu > * / .l8Yn8G_menuBody > .l8Yn8G_node) + row padding-left 9px +
+   the 14px disclosure slot (empty .l8Yn8G_disclosureSpace on a leaf row) + the 6px flex
    gap - the click area's own margin-left -7px = 20px, which put the hover fill at 457
    while the card (and the panel's content box) start at 437.
    Now: fill = row box = 437..767 on leaf AND expandable rows; the disclosure keeps its
    14px slot but it is pulled back into the fill's left padding (16px = 14px chevron + 2px
    clearance), so the status dot, title, tok/duration and the right-hand chevron keep their
    existing positions. gap:0 is safe: a row has exactly these two flex children. */
-body[data-dsh-columbina] .ZKlsPq_menu > .ZKlsPq_node,
-body[data-dsh-columbina] .ZKlsPq_menuBody > .ZKlsPq_node {
+body[data-dsh-columbina] .l8Yn8G_menu > .l8Yn8G_node,
+body[data-dsh-columbina] .l8Yn8G_menuBody > .l8Yn8G_node {
   margin-left: 0 !important;
 }
-body[data-dsh-columbina] .ZKlsPq_row {
+body[data-dsh-columbina] .l8Yn8G_row {
   padding-left: 0 !important;
   gap: 0 !important;
 }
-body[data-dsh-columbina] .ZKlsPq_row > .ZKlsPq_disclosureSpace {
+body[data-dsh-columbina] .l8Yn8G_row > .l8Yn8G_disclosureSpace {
   width: 0 !important;
   margin: 0 !important;
 }
-body[data-dsh-columbina] .ZKlsPq_clickarea {
+body[data-dsh-columbina] .l8Yn8G_clickarea {
   margin-left: 0 !important;
   padding-left: 16px !important;
 }
 /* only a row that really has a chevron pays for its 14px slot */
-body[data-dsh-columbina] .ZKlsPq_row:has(> button.ZKlsPq_disclosure) > .ZKlsPq_clickarea {
+body[data-dsh-columbina] .l8Yn8G_row:has(> button.l8Yn8G_disclosure) > .l8Yn8G_clickarea {
   margin-left: -14px !important;
 }
 /* Session-header meta triggers — "N 个子智能体，正在运行" (dsh-client-ui-subagent
-   .ZKlsPq_trigger) and "N 个后台任务" (dsh-client-ui-jobs .QsffPG_trigger) — idle at
+   .l8Yn8G_switcherTrigger, body[data-dsh-columbina] .l8Yn8G_ancestorSwitcherTrigger) and "N 个后台任务" (dsh-client-ui-jobs ) — idle at
    label-tertiary and only reach label-secondary on hover, so at rest they read much
    darker than their own hover state on the art. Paint the idle state at the hover
-   role so both match. (.ZKlsPq_switcherTrigger is already label-primary: left alone.) */
-body[data-dsh-columbina] .ZKlsPq_trigger,
-body[data-dsh-columbina] .QsffPG_trigger {
+   role so both match. (.l8Yn8G_switcherTrigger is already label-primary: left alone.) */
+body[data-dsh-columbina] .l8Yn8G_switcherTrigger, body[data-dsh-columbina] .l8Yn8G_ancestorSwitcherTrigger {
   color: var(--columbina-label-secondary) !important;
 }
 /* Frost sits on ::before, never on the card itself. backdrop-filter turns an element
@@ -397,12 +423,12 @@ body[data-dsh-columbina] .k74WwW_cardOpen {
    --dsw-alias-* 令牌，唯独分组框画 --dsw-alias-bg-layer-3。壁纸着色只把 bg-base /
    layer-1 / layer-2 / sidebar-fill 换成半透明 rgba，layer-3 故意不动（皮肤文档：动它会把
    画布玻璃压平），所以设置弹窗（layer-2 玻璃）里的分组框一直是一块实心 #353638。
-   attach 3080 暗色实测：._2vuxea_group background = rgb(53,54,56)、border 12% 白、
+   attach 3080 暗色实测：._y_rQq_group background = rgb(53,54,56)、border 12% 白、
    backdrop = none。分组框自己换成薄一档的 --columbina-card + blur(16px) saturate(1.15)
    + 皮肤描边（它背后是 0.42 的设置弹窗叠 0.30 侧边栏，0.24 那档会读成实心色块）；
    卡片网格本身是透明的（悬停吃已改色相的 --dsw-alias-interactive-bg-hover），图标块与
    开关轨道画 layer-2 早已是玻璃 —— 都不动。 */
-body[data-dsh-columbina] ._2vuxea_group {
+body[data-dsh-columbina] ._y_rQq_group {
   background: rgba(11, 16, 32, 0.15) !important; /* color-mix 降级兜底 */
   background: var(--columbina-card) !important;
   border-color: var(--columbina-line) !important;
@@ -415,11 +441,12 @@ body[data-dsh-columbina] ._2vuxea_group {
    _openWithEditorTemplate)。同一个变量、同一个坑，按设置页控件那族的做法只换底色
    （--dsw-alias-bg-module-platform 那条规则同样只换底色，中性描边留着）。开关的 ON 滑块
    也画 layer-3，但那是压在品牌色轨道上的不透明底色，本来就该实心 —— 不动。 */
-body[data-dsh-columbina] ._2vuxea_selectAnchor,
-body[data-dsh-columbina] ._2vuxea_popupRow,
-body[data-dsh-columbina] ._2vuxea_cssTextArea,
-body[data-dsh-columbina] ._2vuxea_openWithEditorInput,
-body[data-dsh-columbina] ._2vuxea_openWithEditorTemplate {
+body[data-dsh-columbina] ._y_rQq_groupSelect,
+body[data-dsh-columbina] ._y_rQq_navSelect,
+body[data-dsh-columbina] ._y_rQq_popupRow,
+body[data-dsh-columbina] ._y_rQq_cssTextArea,
+body[data-dsh-columbina] ._y_rQq_openWithEditorInput,
+body[data-dsh-columbina] ._y_rQq_openWithEditorTemplate {
   background: var(--columbina-input) !important;
 }
 /* Solid chips sitting on already-frosted chrome. Exact hashes from
@@ -463,7 +490,14 @@ body[data-dsh-columbina] [data-code-block-content] {
 body[data-dsh-columbina] .md-code-block {
   position: relative !important;
 }
-body[data-dsh-columbina] .md-code-block::after {
+/* MUST exclude [data-mermaid-processed] (dsh-better-sidebar's mermaid swap marks the
+   block and forces display:contents on it). A display:contents element has no box, so
+   an absolutely positioned ::after generates anyway and resolves top/left/right against
+   the nearest positioned ancestor — _tabHostBody_ (position:relative, top y=38). The
+   36px full-width frosted slab then lands on the editor header and its backdrop-filter
+   blurs the path input + icons into one dark band. No box, no escape: skip those blocks
+   here, and keep the frost on every plain fence. */
+body[data-dsh-columbina] .md-code-block:not([data-mermaid-processed])::after {
   content: "";
   position: absolute;
   top: 0;
@@ -594,7 +628,7 @@ body[data-dsh-columbina] [data-columbina-chrome="mascot"] { display: none !impor
 /* The subagent dropdown's 「展开更多」card belongs to dsh-cursor-modes now (fold + markup); only its
    LOOK lives here. Same colours, same 30px band, same geometry as before — and a `body` preface so
    the skin outranks the plugin's neutral baseline whatever order the two sheets land in.
-   Measurements: row click area 437..767 (menu padding 3px), .ZKlsPq_row 48px tall / radius 7px /
+   Measurements: row click area 437..767 (menu padding 3px), .l8Yn8G_row 48px tall / radius 7px /
    padding 6px 7px 6px 9px; the card is a sibling of the rows inside menuBody, 30px tall, 7px radius. */
 body .dcm-expand-more{display:flex;flex:0 0 auto;box-sizing:border-box;align-items:center;justify-content:center;gap:6px;width:100%;height:30px;min-height:30px;margin:2px 0;padding:0 7px 0 9px;border:0;border-radius:7px;background:color-mix(in srgb,var(--columbina-select-hover,rgba(158,197,255,.14)) 45%,transparent);color:inherit;font:inherit;font-size:12px;line-height:1;opacity:1;cursor:pointer;-webkit-appearance:none;appearance:none;}
 body .dcm-expand-more:hover,body .dcm-expand-more:focus-visible{background:var(--columbina-select-hover,rgba(158,197,255,.14));opacity:1;outline:none;}
@@ -698,12 +732,13 @@ def main() -> None:
     assert "[data-columbina-plan=" not in css_chunk
     assert "nyYjTG_file" in css_chunk
     assert "nyYjTG_fileIcon" in css_chunk
-    assert "md-code-block::after" in css_chunk
+    # 色带修复：这条 ::after 必须排除 mermaid 换过的那类块（见 CHROME_CSS 里的注释）
+    assert "md-code-block:not([data-mermaid-processed])::after" in css_chunk
     assert "position: sticky" in css_chunk
     # the 4-issue pass: hover preview card, settings controls, changes card, copy wording
     assert "--dsw-hovercard-bg" in css_chunk
     assert "hz8-rW_card" in css_chunk
-    assert "qSYn7G_groupTitleRow" in css_chunk
+    assert '[data-plugin-panel] [class*="_groupTitle"]' in css_chunk
     # opaque-slab pass: transcript plan card (ui-plan) + 设置→侧边卡片 group (better-sidebar)
     assert "k74WwW_card" in css_chunk
     assert "k74WwW_cardOpen" in css_chunk
@@ -716,12 +751,19 @@ def main() -> None:
     )
     assert "blur(16px) saturate(1.15)" in css_chunk
     assert "--plan-card-fill" in css_chunk
-    assert "_2vuxea_group" in css_chunk
-    assert "_2vuxea_selectAnchor" in css_chunk
+    assert "_y_rQq_group" in css_chunk
+    assert "_y_rQq_groupSelect" in css_chunk
     # dockkit 激活标签：原生画 --dsw-alias-markdown-tag 的不透明中性灰，皮肤换成带 alpha
     # 的「选中」档。选择器写错不会抛错、只会静默失效，所以在这里钉住整条规则。
     assert '[data-dockkit-tab][aria-selected="true"] {' in css_chunk
     assert '  background: var(--columbina-select) !important;' in css_chunk
+    # 编辑区头部控件背衬（2026-11-21 色带修复）：选择器写错只会静默失效，钉住整条规则
+    assert '[class*="editorPathInput"]' in css_chunk
+    assert '[class*="editorModeToggle"]' in css_chunk
+    assert "  background: rgba(11, 16, 32, 0.42) !important;" in css_chunk
+    assert "border-color: rgba(186, 214, 255, 0.28) !important;" in css_chunk
+    assert '[class*="editorModeButton"]' in css_chunk
+    assert "--dsw-alias-label-primary, #eef4ff" in css_chunk
     assert "个子智能体" in text
     assert "COLUMBINA_Q_SVG" not in text
     print("ok: plan styles scoped to LVzXQa_* only, bytes", CLIENT.stat().st_size)
